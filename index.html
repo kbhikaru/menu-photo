@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,23 +10,22 @@
 <style>
   :root { --paper:#F6F4F0; --ink:#201D1E; --orange:#F7931D; --line:#D9D5CE; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Noto Sans JP','Noto Sans KR','Noto Sans SC',sans-serif; line-height:1.8; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:28px 24px; max-width:960px; margin:0 auto; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Noto Sans JP','Noto Sans KR','Noto Sans SC',sans-serif; line-height:1.6; }
+  header { display:flex; align-items:center; padding:28px 24px; max-width:960px; margin:0 auto; }
   .brand { font-weight:700; letter-spacing:.12em; }
   .brand small { display:block; font-weight:400; font-size:12px; letter-spacing:.12em; }
   main { max-width:960px; margin:0 auto; padding:24px; }
-  .hero { padding:48px 0 32px; }
-  .hero .mark { width:14px; height:14px; border-radius:50%; background:var(--orange); display:inline-block; margin-right:10px; }
-  h1 { font-size:clamp(36px,7vw,64px); line-height:1.15; margin:0 0 12px; }
-  .lead { color:#5a5552; margin:0; }
-  .choices { display:flex; flex-direction:column; gap:16px; margin-top:40px; }
-  .choice { display:flex; align-items:center; justify-content:space-between; padding:28px 32px; background:#fff; border:1.5px solid var(--ink); border-radius:16px; color:var(--ink); text-decoration:none; transition:background .2s; }
+  .hero { padding:56px 0 40px; }
+  h1 { font-size:clamp(72px,16vw,128px); line-height:1; margin:0; font-weight:700; letter-spacing:.02em; }
+  .sub { margin:18px 0 0; font-size:18px; color:#5a5552; }
+  .choices { display:flex; flex-direction:column; gap:16px; }
+  .choice { display:grid; grid-template-columns:1fr auto; align-items:center; padding:28px 32px; background:#fff; border:1.5px solid var(--ink); border-radius:16px; color:var(--ink); text-decoration:none; transition:background .2s, color .2s; }
   .choice:hover { background:var(--ink); color:var(--paper); }
-  .choice .name { font-size:26px; font-weight:700; }
-  .choice .sub { font-size:14px; opacity:.75; }
-  .choice .arrow { font-size:28px; }
-  .choice .dot { width:36px; height:36px; border-radius:50%; background:var(--orange); flex:none; margin-right:20px; }
-  .choice.soon { opacity:.55; pointer-events:none; }
+  .choice .name { font-size:28px; font-weight:700; }
+  .choice .sub-line { font-size:14px; opacity:.75; }
+  .choice .end { display:flex; align-items:center; gap:24px; }
+  .choice .dot { width:36px; height:36px; border-radius:50%; background:var(--orange); flex:none; }
+  .choice .arrow { font-size:28px; width:28px; text-align:center; }
   .note { margin-top:40px; font-size:13px; color:#5a5552; }
   footer { max-width:960px; margin:0 auto; padding:48px 24px 40px; border-top:1px solid var(--line); font-size:13px; color:#5a5552; }
 </style>
@@ -37,30 +36,26 @@
 </header>
 <main>
   <section class="hero">
-    <span class="mark" aria-hidden="true"></span><span>MENU</span>
-    <h1>言語を選んでください</h1>
-    <p class="lead">Select your language · 언어를 선택해 주세요 · 请选择语言</p>
+    <h1>MENU</h1>
+    <p class="sub">Select your language · 언어를 선택해 주세요 · 请选择语言</p>
   </section>
 
   <nav class="choices" aria-label="Language">
     <a class="choice" href="menu-en.html" lang="en">
-      <div><div class="name">English</div><div class="sub">View the menu in English</div></div>
-      <span class="dot" aria-hidden="true"></span>
-      <span class="arrow" aria-hidden="true">→</span>
+      <div><div class="name">English</div><div class="sub-line">View the menu in English</div></div>
+      <div class="end"><span class="dot" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></div>
     </a>
     <a class="choice" href="menu-ko.html" lang="ko">
-      <div><div class="name">한국어</div><div class="sub">한국어 메뉴 보기</div></div>
-      <span class="dot" aria-hidden="true"></span>
-      <span class="arrow" aria-hidden="true">→</span>
+      <div><div class="name">한국어</div><div class="sub-line">한국어 메뉴 보기</div></div>
+      <div class="end"><span class="dot" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></div>
     </a>
     <a class="choice" href="menu-zh.html" lang="zh-Hans">
-      <div><div class="name">中文</div><div class="sub">查看中文菜单</div></div>
-      <span class="dot" aria-hidden="true"></span>
-      <span class="arrow" aria-hidden="true">→</span>
+      <div><div class="name">中文</div><div class="sub-line">查看中文菜单</div></div>
+      <div class="end"><span class="dot" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></div>
     </a>
   </nav>
 
-  <p class="note">ご注文の際はスタッフまでお声がけください。<br>Please ask our staff to order. · 주문은 직원에게 말씀해 주세요. · 点单请咨询店员。</p>
+  <p class="note">Please ask our staff to order. · 주문은 직원에게 말씀해 주세요. · 点单请咨询店员。</p>
 </main>
 <footer>
   <div>TIE COFFEE · 株式会社KIKKAKE</div>
